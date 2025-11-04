@@ -21,5 +21,8 @@ DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 DATA_DIR = Path(os.path.expanduser("~/.zen-mode"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-# Kill switch
-KILL_SWITCH_KEY = "ctrl+alt+x"
+# Kill Switch Options (all are active simultaneously):
+# - Cmd+Q (macOS preferred - standard quit)
+# - Ctrl+Alt+X (universal)
+# - Esc (emergency escape)
+KILL_SWITCH_KEYS = ["cmd+q", "ctrl+alt+x", "escape"]

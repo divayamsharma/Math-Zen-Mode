@@ -118,14 +118,21 @@ Videos are tracked in a SQLite database (`~/.zen-mode/zen_mode.db`):
 
 ## Kill Switch
 
-### Emergency Exit
+### Emergency Exit Options
 
-Press **`Ctrl+Alt+X`** to temporarily exit zen mode
+Choose any of these keyboard shortcuts to exit zen mode:
 
-This will:
+| Shortcut | Platform | Action |
+|----------|----------|--------|
+| **`Cmd+Q`** | macOS (Preferred) | Quit zen mode (Mac standard) |
+| **`Ctrl+Alt+X`** | All Platforms | Exit zen mode |
+| **`Esc`** | All Platforms | Emergency escape |
+
+When activated, the kill switch will:
 - Stop the video player
 - Close zen mode
 - Return to normal PC usage
+- Save video progress
 
 **Note**: This is a temporary solution. More controls will be added later.
 
@@ -174,9 +181,11 @@ tracker.clear_all_data()
 
 ## Keyboard Shortcuts
 
-| Key | Action |
-|-----|--------|
-| `Ctrl+Alt+X` | Exit zen mode (kill switch) |
+| Shortcut | Action |
+|----------|--------|
+| `Cmd+Q` | Exit zen mode (macOS preferred) |
+| `Ctrl+Alt+X` | Exit zen mode (universal) |
+| `Esc` | Emergency escape |
 
 ## Future Features
 

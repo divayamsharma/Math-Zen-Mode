@@ -70,7 +70,11 @@ python test_app.py youtube
 
 ## 4. Emergency Exit
 
-Press **`Ctrl+Alt+X`** to exit zen mode immediately.
+Use any of these keyboard shortcuts to exit zen mode immediately:
+
+- **`Cmd+Q`** (macOS preferred - standard quit shortcut)
+- **`Ctrl+Alt+X`** (universal)
+- **`Esc`** (emergency escape)
 
 ## 5. Configuration
 

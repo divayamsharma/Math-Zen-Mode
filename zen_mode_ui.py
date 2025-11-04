@@ -83,7 +83,7 @@ class ZenModeWindow(QMainWindow):
         self.video_label.setWordWrap(True)
 
         # Kill switch hint
-        self.hint_label = QLabel("Press Ctrl+Alt+X to exit zen mode")
+        self.hint_label = QLabel("Kill switch: Cmd+Q | Ctrl+Alt+X | Esc")
         hint_font = QFont()
         hint_font.setPointSize(12)
         self.hint_label.setFont(hint_font)
@@ -273,16 +273,33 @@ class ZenModeWindow(QMainWindow):
         self.status_label.setText(message)
 
     def keyPressEvent(self, event):
-        """Handle key press events"""
-        # Kill switch: Ctrl+Alt+X
-        if (
-            event.modifiers() == (Qt.ControlModifier | Qt.AltModifier) and
-            event.key() == Qt.Key_X
-        ):
-            logger.info("Kill switch activated")
+        """Handle key press events - Multiple kill switch options for Mac"""
+        modifiers = event.modifiers()
+        key = event.key()
+
+        # Kill switch options:
+        # 1. Cmd+Q (Mac standard quit) - Most intuitive for Mac users
+        # 2. Ctrl+Alt+X / Ctrl+Option+X (universal)
+        # 3. Escape (emergency escape)
+
+        is_cmd_q = (modifiers == Qt.MetaModifier and key == Qt.Key_Q)
+        is_ctrl_alt_x = (modifiers == (Qt.ControlModifier | Qt.AltModifier) and key == Qt.Key_X)
+        is_escape = (key == Qt.Key_Escape)
+
+        if is_cmd_q or is_ctrl_alt_x or is_escape:
+            logger.info(f"Kill switch activated via: {self._get_key_name(key, modifiers)}")
             self.exit_zen_mode()
         else:
             super().keyPressEvent(event)
+
+    def _get_key_name(self, key: int, modifiers: int) -> str:
+        """Get human-readable key name for logging"""
+        key_names = {
+            Qt.Key_Q: "Cmd+Q",
+            Qt.Key_X: "Ctrl+Alt+X",
+            Qt.Key_Escape: "Escape"
+        }
+        return key_names.get(key, "Unknown")
 
     def exit_zen_mode(self):
         """Exit zen mode"""
